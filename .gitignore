@@ -53,3 +53,18 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# Private dependencies, local board contracts and generated artifacts
+/local/
+/build*/
+*.elf
+*.map
+*.hex
+*.bin
+*.a
+/ros2_ws/build/
+/ros2_ws/install/
+/ros2_ws/log/
+__pycache__/
+*.py[cod]
+/results/

@@ -1,0 +1,75 @@
+ENTRY(Reset_Handler)
+
+MEMORY {
+    FLASH (rx) : ORIGIN = @APP_FLASH_ORIGIN@, LENGTH = @APP_FLASH_LENGTH@
+    SRAM (rwx) : ORIGIN = 0x20000000, LENGTH = 128K
+}
+
+PHDRS {
+    flash PT_LOAD FLAGS(5);
+    ram PT_LOAD FLAGS(6);
+}
+
+_estack = ORIGIN(SRAM) + LENGTH(SRAM);
+_stack_limit = _estack - 2048;
+
+SECTIONS {
+    .isr_vector : { KEEP(*(.isr_vector)) } > FLASH :flash
+
+    .text : {
+        *(.text .text.*)
+        *(.rodata .rodata.*)
+        KEEP(*(.init))
+        KEEP(*(.fini))
+        . = ALIGN(4);
+    } > FLASH :flash
+
+    .ARM.extab : { *(.ARM.extab* .gnu.linkonce.armextab.*) } > FLASH :flash
+    .ARM.exidx : {
+        __exidx_start = .;
+        *(.ARM.exidx* .gnu.linkonce.armexidx.*)
+        __exidx_end = .;
+    } > FLASH :flash
+
+    .preinit_array : {
+        PROVIDE_HIDDEN(__preinit_array_start = .);
+        KEEP(*(.preinit_array))
+        PROVIDE_HIDDEN(__preinit_array_end = .);
+    } > FLASH :flash
+
+    .init_array : {
+        PROVIDE_HIDDEN(__init_array_start = .);
+        KEEP(*(SORT_BY_INIT_PRIORITY(.init_array.*)))
+        KEEP(*(.init_array))
+        PROVIDE_HIDDEN(__init_array_end = .);
+    } > FLASH :flash
+
+    .fini_array : {
+        PROVIDE_HIDDEN(__fini_array_start = .);
+        KEEP(*(SORT_BY_INIT_PRIORITY(.fini_array.*)))
+        KEEP(*(.fini_array))
+        PROVIDE_HIDDEN(__fini_array_end = .);
+    } > FLASH :flash
+
+    .data : {
+        . = ALIGN(4);
+        _sdata = .;
+        *(.data .data.*)
+        . = ALIGN(4);
+        _edata = .;
+    } > SRAM AT > FLASH :ram
+    _sidata = LOADADDR(.data);
+
+    .bss (NOLOAD) : {
+        . = ALIGN(8);
+        _sbss = .;
+        *(.bss .bss.* COMMON)
+        . = ALIGN(8);
+        _ebss = .;
+        _end = .;
+        end = .;
+    } > SRAM :ram
+
+    ASSERT(ADDR(.isr_vector) % 512 == 0, "VTOR alignment")
+    ASSERT(_ebss <= _stack_limit, "SRAM exhausted by data, BSS and MSP stack")
+}

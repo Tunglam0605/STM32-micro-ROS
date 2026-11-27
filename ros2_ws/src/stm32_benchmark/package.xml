@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>stm32_benchmark</name>
+  <version>0.1.0</version>
+  <description>Measures STM32 application echo throughput and RTT using a host clock.</description>
+  <maintainer email="183681608+Tunglam0605@users.noreply.github.com">Tunglam0605</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

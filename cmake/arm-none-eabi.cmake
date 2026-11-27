@@ -1,0 +1,12 @@
+set(CMAKE_SYSTEM_NAME Generic)
+set(CMAKE_SYSTEM_PROCESSOR arm)
+set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+set(ARM_TOOLCHAIN_PREFIX arm-none-eabi- CACHE STRING "GNU Arm Embedded toolchain prefix")
+set(CMAKE_C_COMPILER "${ARM_TOOLCHAIN_PREFIX}gcc")
+set(CMAKE_ASM_COMPILER "${ARM_TOOLCHAIN_PREFIX}gcc")
+set(CMAKE_CXX_COMPILER "${ARM_TOOLCHAIN_PREFIX}g++")
+
+set(ARM_CPU_FLAGS "-mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard")
+set(CMAKE_C_FLAGS_INIT "${ARM_CPU_FLAGS} -ffunction-sections -fdata-sections")
+set(CMAKE_CXX_FLAGS_INIT "${CMAKE_C_FLAGS_INIT} -fno-exceptions -fno-rtti")
+set(CMAKE_ASM_FLAGS_INIT "${ARM_CPU_FLAGS}")
